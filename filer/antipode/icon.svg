@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="104" fill="#14110e"/>
+  <clipPath id="p"><circle cx="256" cy="256" r="188"/></clipPath>
+  <g clip-path="url(#p)">
+    <circle cx="256" cy="256" r="188" fill="#8a5a34"/>
+    <circle cx="256" cy="256" r="152" fill="#5d6873"/>
+    <circle cx="256" cy="256" r="118" fill="#7a3b2e"/>
+    <circle cx="256" cy="256" r="84" fill="#463a72"/>
+    <circle cx="256" cy="256" r="50" fill="#ff8a1f"/>
+    <path d="M224 60h64v196h-64z" fill="#14110e"/>
+    <path d="M224 256h64v196h-64z" fill="#14110e" opacity=".42"/>
+  </g>
+  <g stroke="#14110e" stroke-width="6" stroke-linejoin="round">
+    <path d="M160 30h192v64h-64v64h-64V94h-64z" fill="#f2efe6"/>
+    <path d="M224 33v58M288 33v58M227 94h58" fill="none"/>
+  </g>
+  <g fill="#ffb000"><path d="M180 50h24v24h-24zM244 50h24v24h-24zM308 50h24v24h-24zM244 114h24v24h-24z"/><circle cx="256" cy="256" r="26"/></g>
+  <circle cx="256" cy="256" r="12" fill="#fff6dc"/>
+</svg>
