@@ -268,12 +268,6 @@ dd { margin: 0; }
 }
 .card-action { margin-top: 2px; font-size: .91em; font-weight: 500; }
 .home-more { display: grid; grid-template-columns: 1.25fr 1fr; gap: 38px; margin-top: 52px; }
-.independent-work { margin-top: 2.15em; }
-.bro-scenes { display: grid; gap: 1em; padding-inline-start: 1.45em; }
-.bro-scenes li { padding: .75em 0 .4em .25em; border-top: 1px solid var(--rule); }
-.scene-transfer { font-weight: 650; }
-.bro-screenshot img { display: block; max-width: 100%; height: auto; }
-.bro-choices li { padding-block: .42em; }
 .home-more section:first-child { grid-row: span 2; }
 .other-work { list-style: none; padding: 0; }
 .other-work li { margin: 0 0 .8em; }
@@ -448,7 +442,7 @@ th, td { border-bottom: 1px solid var(--rule); padding: .38em .5em; text-align: 
   .wrap { inline-size: calc(100% - 36px); }
   .header-inner { display: grid; grid-template-columns: 1fr auto; gap: 0 .3rem; padding: 3px 0; grid-template-rows: 44px 44px; }
   .header-inner .wordmark, .header-inner .utilities { grid-row: 1; min-block-size: 44px; }
-  .header-inner nav { grid-column: 1 / -1; grid-row: 2; gap: 1.2em; }
+  .header-inner nav { grid-column: 1 / -1; grid-row: 2; gap: min(1.2em, 3.6vw); }
   .site-header nav a, .theme summary, .language a, .theme button, .breadcrumb a, .site-footer nav a, .case-end a { min-block-size: 44px; }
   /* The first case stays in the first screen: the checks follow the case list on phones. */
   body[data-page="index"] main { display: flex; flex-direction: column; }

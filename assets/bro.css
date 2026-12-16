@@ -1,0 +1,93 @@
+/* Bro: two applications and the package that crosses between them. Loaded on its own page and on the front page, for the band. */
+.bro-band { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 14px 28px; margin-top: 16px; padding: 18px 26px; border: 1px solid var(--rule); border-radius: 6px; background: var(--surface); }
+.bro-band .eyebrow { margin: 0 0 .3rem; color: var(--accent); font-family: var(--sans); font-size: .8em; line-height: 1.3; }
+.bro-band p { margin: 0; max-inline-size: 62ch; }
+.bro-band-links { display: grid; gap: 2px; }
+.bro-band a { display: inline-flex; align-items: center; min-block-size: 32px; }
+.bro-band a:first-child { font-weight: 650; }
+.bro-bridge { display: block; }
+.bro-bridge .pier { fill: var(--edge); }
+.bro-bridge .deck { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; }
+.bro-bridge .stay { fill: none; stroke: var(--edge); stroke-width: 1.5; }
+.bro-bridge .pack { fill: var(--accent); }
+
+.bro-try { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; max-inline-size: none; margin: 0 0 1.8em; }
+.bro-try a { display: inline-flex; align-items: center; min-block-size: 44px; box-sizing: border-box; }
+
+/* The route: Bro Søknad, Bro Timer, and back */
+.bro-route { display: grid; grid-template-columns: minmax(0, 1fr) 7.6em minmax(0, 1fr) 7.6em minmax(0, 1fr); align-items: stretch; margin-block: 1em .6em; }
+.bro-stop { padding: 1em 1.15em 1.1em; border: 1px solid var(--rule); border-top: 4px solid var(--edge); background: var(--surface); }
+.bro-stop.is-timer { border-top-color: var(--accent); }
+.bro-stop h3 { margin: 0; font-size: 1.1em; }
+.bro-stop > p { margin: .1em 0 .9em; color: var(--muted); font-size: .92em; }
+.bro-stop ol { margin: 0; padding: 0; list-style: none; display: grid; gap: .95em; }
+.bro-stop li strong { display: block; }
+.bro-stop li { font-size: .96em; line-height: 1.45; }
+.bro-hand { display: grid; align-content: center; justify-items: center; gap: .3em; padding-inline: .5em; text-align: center; font-size: .86em; font-weight: 650; line-height: 1.25; }
+.bro-hand svg { display: block; stroke: var(--accent); fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+/* The control code and the proposal it protects */
+.bro-code { display: grid; grid-template-columns: minmax(0, 1fr) 392px; gap: 1.6em 40px; align-items: start; }
+.bro-demo { padding: 1.1em 1.25em 1.2em; border: 1px solid var(--rule); background: var(--surface); }
+.bro-demo table { inline-size: 100%; margin: .2em 0 .9em; border-collapse: collapse; font-size: .96em; }
+.bro-demo :is(th, td) { padding: .5em .4em .5em 0; border-bottom: 1px solid var(--rule); text-align: start; font-weight: 400; }
+.bro-demo thead th { color: var(--muted); font-size: .86em; }
+.bro-demo :is(th, td):not(:first-child) { text-align: end; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bro-demo .is-changed td { font-weight: 650; }
+.bro-demo label { display: grid; gap: .2em; font-size: .94em; }
+.bro-demo input { inline-size: 100%; min-block-size: 44px; margin: 0; accent-color: var(--accent); }
+.bro-tags { display: grid; grid-template-columns: 1fr 1fr; gap: .4em 20px; margin: .9em 0; }
+.bro-tags dt { color: var(--muted); font-size: .86em; }
+.bro-tags dd { margin: 0; font: 650 1.1em/1.4 ui-monospace, Consolas, monospace; letter-spacing: .02em; }
+.bro-verdict { display: flex; align-items: flex-start; gap: .55em; min-block-size: 3em; margin: 0 0 .8em; }
+.bro-verdict svg { flex: none; fill: none; stroke: var(--accent); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.bro-verdict .v-ok { display: none; }
+.bro-demo.is-ok .bro-verdict .v-ok { display: inline; }
+.bro-demo.is-ok .bro-verdict .v-stop { display: none; }
+.bro-demo:not(.is-ok) .bro-verdict svg { stroke: var(--focus); }
+.bro-demo button { min-block-size: 44px; padding: 6px 18px; border: 1px solid var(--accent); border-radius: 4px; background: var(--accent); color: var(--page); font-weight: 650; }
+.bro-demo button:disabled { background: transparent; border-color: var(--rule); color: var(--muted); }
+.bro-demo .source-note { margin: .9em 0 0; }
+.bro-shot { margin: 0; }
+.bro-shot img { display: block; inline-size: 100%; block-size: auto; box-sizing: border-box; border: 1px solid var(--rule); border-radius: 4px; }
+.bro-shot figcaption { margin-top: .6em; color: var(--muted); font-size: .94em; line-height: 1.45; max-inline-size: 78ch; }
+
+.bro-year { display: grid; grid-template-columns: 1fr 1fr; gap: 1em 40px; margin-top: 1em; }
+.bro-year > div { padding-top: .8em; border-top: 3px solid var(--accent); }
+.bro-year > div + div { border-top: 3px dashed var(--edge); }
+.bro-year h3 { margin: 0 0 .4em; font-size: 1.05em; }
+.bro-year ul { margin: 0; padding-inline-start: 1.1em; }
+.bro-year li { margin-block: .25em; }
+.bro-choices { max-inline-size: 78ch; }
+.bro-choices li { padding-block: .3em; }
+.bro-body > section { margin-block: 2.1em; }
+.bro-body > section:not(.role-box) > p { max-inline-size: 78ch; }
+
+@media (max-width: 899px) {
+  .bro-band { grid-template-columns: auto minmax(0, 1fr); padding: 16px 18px; }
+  .bro-band-links { grid-column: 1 / -1; grid-auto-flow: column; justify-content: start; gap: 4px 22px; }
+  .bro-band a { min-block-size: 44px; }
+  .bro-route { grid-template-columns: minmax(0, 1fr); }
+  .bro-hand { grid-template-columns: auto auto; justify-content: center; align-items: center; padding-block: .7em; }
+  .bro-hand svg { transform: rotate(90deg); }
+  .bro-code { grid-template-columns: minmax(0, 1fr); }
+  .bro-code .bro-shot { max-inline-size: 392px; }
+  .bro-body > section > a, .bro-body > section > p > a:only-child { display: inline-flex; align-items: center; min-block-size: 44px; }
+}
+@media (max-width: 719px) {
+  .bro-band { gap: 12px 14px; }
+  .bro-bridge { inline-size: 75px; block-size: 40px; }
+  .bro-band-links { grid-auto-flow: row; }
+  .bro-year { grid-template-columns: minmax(0, 1fr); }
+}
+@media print {
+  .bro-stop, .bro-demo, .bro-shot, .bro-year > div, .bro-body .status-list > div { break-inside: avoid; }
+  .bro-route { grid-template-columns: minmax(0, 1fr) 6.6em minmax(0, 1fr) 6.6em minmax(0, 1fr); font-size: .88em; }
+  .bro-body > section { margin-block: 1.5em; }
+  .bro-body > section > a, .bro-body > section > p > a:only-child { min-block-size: 0; }
+  .bro-hand { grid-template-columns: auto; padding-block: 0; }
+  .bro-hand svg { transform: none; }
+  .bro-code { grid-template-columns: minmax(0, 1fr) 54mm; gap: 5mm; }
+  .bro-year { grid-template-columns: 1fr 1fr; }
+  .bro-demo :is(button, label) { display: none; }
+}
