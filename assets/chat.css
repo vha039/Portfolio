@@ -185,7 +185,7 @@ body[data-page="chat"] main, .ask { container-type: inline-size; }
 .ask-answer.is-opus { --by: var(--opus); }
 .ask-answer.is-neon { --by: var(--neon); }
 .ask-answer p { margin: 0 0 .7em; }
-.ask-answer ul { margin: .2em 0 .8em; padding-inline-start: 1.2em; }
+.ask-answer :is(ul, ol) { margin: .2em 0 .8em; padding-inline-start: 1.2em; }
 .ask-answer .ask-by { color: var(--muted); font-size: 14px; }
 .ask-by strong { color: var(--by); }
 .ask-ad { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); align-items: end; gap: 10px 24px; margin: .4em 0 1.2em; }
