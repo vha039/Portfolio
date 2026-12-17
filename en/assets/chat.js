@@ -313,12 +313,14 @@ async function ask() {
   status.classList.remove("is-quiet");
   moveWave();
   let drawn = 0, failed = null;
+  // Follows the text until the answer fills the window, then stays so it can be read from its first line.
+  const follow = (answer) => { log.scrollTop = Math.max(log.scrollTop, Math.min(log.scrollHeight, log.scrollTop + answer.getBoundingClientRect().top - log.getBoundingClientRect().top - 12)); };
   const draw = () => {
     drawn = 0;
     const near = log.scrollHeight - log.scrollTop - log.clientHeight < 90;
     // A table row shows when it is whole.
     body.replaceChildren(markdown(message.text.replace(/(^|\n)\|[^\n]*(\n[|\s:-]*)?$/, "")));
-    if (near) log.scrollTop = log.scrollHeight;
+    if (near) follow(node);
   };
   const take = (event) => {
     if (event.type === "text") { message.text += event.text; now.kick = Math.min(1, now.kick + .3); look.hidden = true; drawn ||= requestAnimationFrame(draw); }
@@ -345,6 +347,7 @@ async function ask() {
     if (!ended) failed ||= "cut";
   } catch { if (!control.signal.aborted) failed = message.text ? "cut" : "offline"; }
   cancelAnimationFrame(drawn);
+  const at = log.scrollTop;
   node.remove();
   if (message.text) { mine.messages.push(message); if (mine === chat) log.append(drawMessage(message)); }
   if (chats.includes(mine)) await stored("readwrite", (s) => s.put(mine));
@@ -357,7 +360,8 @@ async function ask() {
   } else if (!control.signal.aborted) { status.textContent = ("The answer is complete."); status.classList.add("is-quiet"); }
   else if (!message.text) log.append(failure(("The answer was stopped.")));
   finish();
-  log.scrollTop = log.scrollHeight;
+  log.scrollTop = message.text ? at : log.scrollHeight;
+  if (message.text) follow(log.lastElementChild);
 }
 
 /* Composer */
