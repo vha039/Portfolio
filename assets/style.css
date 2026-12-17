@@ -120,6 +120,7 @@ main:focus:not(:focus-visible) { outline: none; }
 .site-header a, .theme summary { display: inline-flex; align-items: center; min-block-size: 44px; white-space: nowrap; }
 .site-header a { text-decoration: none; }
 .site-header a:hover { text-decoration: underline; }
+.site-header .nav-ask { min-block-size: 36px; padding-inline: .8em; border-radius: 99px; background: var(--accent); color: var(--surface); font-weight: 650; }
 .wordmark { font-family: var(--serif); font-weight: 650; font-size: 1.15em; }
 .utilities { margin-inline-start: auto; font-size: .92em; }
 .language { gap: .36rem; color: var(--muted); white-space: nowrap; }
@@ -153,8 +154,7 @@ main:focus:not(:focus-visible) { outline: none; }
 .hero-role { margin: .55em 0 .82em; font-weight: 600; }
 .lead { line-height: 1.45; font-size: 1.045em; }
 .hero .lead { max-inline-size: 62ch; margin-block-end: 0; }
-/* Front page: four checks. The board sits beside the hero text and its log under the lead on wide screens;
-   both follow the hero on tablets and the case list on phones. */
+/* Front page: four checks. One board on wide screens; after the case list on phones. */
 .trial { margin-block-end: clamp(26px, 4.4vw, 56px); }
 .trial-board { padding: 16px 20px 6px; background: var(--surface); border: 1px solid var(--rule); border-block-start: 3px solid var(--accent); border-radius: 5px; }
 .trial.has-stop .trial-board { border-block-start-color: var(--focus); }
@@ -212,10 +212,14 @@ main:focus:not(:focus-visible) { outline: none; }
 @media (min-width: 1040px) {
   body[data-page="index"] main { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); column-gap: clamp(32px, 4.4vw, 60px); align-items: start; }
   body[data-page="index"] main > * { grid-column: 1 / -1; }
-  body[data-page="index"] main > .hero { grid-column: 1; grid-row: 1; padding-block-end: 0; }
-  body[data-page="index"] main > .trial { display: contents; }
-  .trial-board { grid-column: 2; grid-row: 1 / span 2; margin-block: clamp(28px, 4.4vw, 56px) clamp(26px, 4.4vw, 56px); }
-  .trial-log { grid-column: 1; grid-row: 2; margin-block: 1.5em clamp(26px, 4.4vw, 56px); }
+  body[data-page="index"] main > .hero:has(+ .ask) { grid-column: 1; grid-row: 1; }
+  .trial { display: grid; grid: auto auto 1fr / minmax(0, .9fr) minmax(0, 1.1fr); gap: 0 40px; padding: 20px 24px 10px; background: var(--surface); border: 1px solid var(--rule); border-block-start: 3px solid var(--accent); border-radius: 5px; }
+  .trial.has-stop { border-block-start-color: var(--focus); }
+  .trial-board { display: contents; }
+  .trial :is(.trial-cols, .trial-lanes) { grid-column: 2; }
+  .trial-cols { grid-row: 1; align-self: end; }
+  .trial-lanes { grid-row: 2 / span 2; }
+  .trial-log { grid-area: 3 / 1; align-self: start; }
 }
 .work { border-top: 1px solid var(--edge); padding-block-start: 1.05em; }
 .work > h2 { margin-bottom: .75em; }
@@ -442,6 +446,9 @@ th, td { border-bottom: 1px solid var(--rule); padding: .38em .5em; text-align: 
   .wrap { inline-size: calc(100% - 36px); }
   .header-inner { display: grid; grid-template-columns: 1fr auto; gap: 0 .3rem; padding: 3px 0; grid-template-rows: 44px 44px; }
   .header-inner .wordmark, .header-inner .utilities { grid-row: 1; min-block-size: 44px; }
+  .site-header .nav-ask { position: fixed; inset: auto 14px 14px auto; z-index: 5; min-block-size: 44px; box-shadow: 0 3px 14px #0004; }
+  :is([data-page="index"], [data-page="chat"]) .nav-ask { display: none; }
+  .site-footer:not([data-page="index"] *) { padding-block-end: 70px; }
   .header-inner nav { grid-column: 1 / -1; grid-row: 2; gap: min(1.2em, 3.6vw); }
   .site-header nav a, .theme summary, .language a, .theme button, .breadcrumb a, .site-footer nav a, .case-end a { min-block-size: 44px; }
   /* The first case stays in the first screen: the checks follow the case list on phones. */
@@ -484,6 +491,7 @@ th, td { border-bottom: 1px solid var(--rule); padding: .38em .5em; text-align: 
 }
 h1, h2, h3, h4 { overflow-wrap: break-word; }
 @media (min-width: 720px) { .work-name h3, .work-name h3 a { overflow-wrap: normal; } }
+@media (max-width: 359px) { .work-name h3 { font-size: 1.05em; } }
 /* Case exhibits. SVG charts render 1:1 so 12px labels never shrink: they draw at their slot's width, and only the bed
    timeline scrolls sideways on a narrow screen. */
 .showcase { margin-block-end: 1.6em; }
@@ -746,7 +754,7 @@ tr[id]:target { background: var(--tint); }
 }
 @page { size: A4; margin: 15mm; }
 /* Openings, the forecast's two dates, notes under figures and small controls. */
-.site-header nav a[aria-current] { box-shadow: inset 0 -2px var(--accent); }
+.site-header nav a[aria-current]:not(.nav-ask) { box-shadow: inset 0 -2px var(--accent); }
 :is(h1, h2, h3, h4)[tabindex="-1"] { inline-size: fit-content; max-inline-size: 100%; }
 .work-card:hover, .work-card:focus-within { border-block-start-color: var(--accent); }
 .case-question { max-inline-size: 62ch; margin-block: .3em 1.5em; padding-inline-start: .9em; border-inline-start: 3px solid var(--accent); }
