@@ -35,7 +35,7 @@
 }
 @media (max-width: 719px) {
   .personal-projects { margin-top: 36px; }
-  .anti-band { gap: 12px 14px; }
+  .anti-band { grid-template-columns: minmax(0, 1fr); gap: 12px 14px; }
   .anti-globe { inline-size: 75px; block-size: 40px; }
   .anti-band-links { grid-auto-flow: row; }
 }

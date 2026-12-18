@@ -154,8 +154,8 @@ main:focus:not(:focus-visible) { outline: none; }
 .hero-role { margin: .55em 0 .82em; font-weight: 600; }
 .lead { line-height: 1.45; font-size: 1.045em; }
 .hero .lead { max-inline-size: 62ch; margin-block-end: 0; }
-/* Front page: four checks. One board on wide screens; after the case list on phones. */
-.trial { margin-block-end: clamp(26px, 4.4vw, 56px); }
+.hero-work { display: none; }
+.trial { margin-block-start: clamp(26px, 4.4vw, 56px); }
 .trial-board { padding: 16px 20px 6px; background: var(--surface); border: 1px solid var(--rule); border-block-start: 3px solid var(--accent); border-radius: 5px; }
 .trial.has-stop .trial-board { border-block-start-color: var(--focus); }
 .trial-head { display: flex; justify-content: space-between; align-items: start; gap: 1em; }
@@ -213,6 +213,12 @@ main:focus:not(:focus-visible) { outline: none; }
   body[data-page="index"] main { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); column-gap: clamp(32px, 4.4vw, 60px); align-items: start; }
   body[data-page="index"] main > * { grid-column: 1 / -1; }
   body[data-page="index"] main > .hero:has(+ .ask) { grid-column: 1; grid-row: 1; }
+  .hero-work { display: block; margin-block-start: 1.6em; }
+  .hero-work ul { margin: 0; padding: 0; list-style: none; border-block-end: 1px solid var(--rule); }
+  .hero-work li { display: grid; grid-template-columns: 11em minmax(0, 1fr); column-gap: 1em; align-items: baseline; padding-block: .42em; border-block-start: 1px solid var(--rule); line-height: 1.4; }
+  .hero-work li > a { font-weight: 650; }
+  .hero-work li > span { color: var(--muted); font-size: .94em; }
+  .hero-work > p:last-child { display: flex; flex-wrap: wrap; gap: 0 1.3em; margin: .75em 0 0; font-size: .94em; }
   .trial { display: grid; grid: auto auto 1fr / minmax(0, .9fr) minmax(0, 1.1fr); gap: 0 40px; padding: 20px 24px 10px; background: var(--surface); border: 1px solid var(--rule); border-block-start: 3px solid var(--accent); border-radius: 5px; }
   .trial.has-stop { border-block-start-color: var(--focus); }
   .trial-board { display: contents; }
@@ -250,7 +256,6 @@ main:focus:not(:focus-visible) { outline: none; }
 dt { margin-block-end: 5px; font-weight: 620; }
 dd { margin: 0; }
 .work-card dd { font-size: .94em; line-height: 1.42; }
-/* Side by side, the three labels share one row, so the texts start level when a label wraps. */
 @media screen and (min-width: 900px) {
   .work-card dl { row-gap: 0; }
   .work-card dl > div { display: grid; grid-template-rows: subgrid; grid-row: span 2; }
@@ -300,7 +305,7 @@ body[data-page="utfyllende"] .page-intro, body[data-page="ki"] .page-intro { pad
 .evidence-panel.illustration { border-inline-start: 3px dashed var(--edge); }
 .evidence-panel .evidence-link { margin-block: .35em; }
 .evidence-label { margin-top: 0; }
-.synthetic, .source-note, .diagram-caption { color: var(--muted); font-size: .94em; }
+.synthetic, .source-note { color: var(--muted); font-size: .94em; }
 .reported { inline-size: fit-content; padding-inline-start: .9em; border-inline-start: 3px solid var(--edge); margin-block: 1em; }
 .decisions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1em; }
 .decision { border-top: 1px solid var(--edge); padding: .9em 0; }
@@ -308,30 +313,22 @@ body[data-page="utfyllende"] .page-intro, body[data-page="ki"] .page-intro { pad
 .status-list { display: grid; gap: .9em; }
 .status-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .status-list > div { border-top: 1px solid var(--rule); padding-top: .75em; }
-/* Wide screens: the last section of a case flows in two text columns whose first lines start level (no top margin). */
-@media (min-width: 900px) {
-  .case-body > section:has(> #status) { column-count: 2; column-gap: 2.4em; }
-  .case-body > section:has(> #status) > h2 { column-span: all; }
-  .case-body > section:has(> #status) p { margin-block: 0 .8em; break-inside: avoid; }
-}
 .case-end { margin-top: 2rem; border-top: 1px solid var(--rule); padding-block: 1em; }
 .case-end > div { display: flex; justify-content: space-between; gap: 1em; flex-wrap: wrap; margin-top: 1em; }
-.case-end a, .followups a, .question-list a { display: inline-block; min-block-size: 28px; vertical-align: top; }
+.case-end a, .question-list a { display: inline-block; min-block-size: 28px; vertical-align: top; }
 details { margin-block: .5em; }
 details > summary { min-height: 32px; font-weight: 650; }
 details[open] > summary { margin-bottom: .4em; }
 .question-list { list-style: none; padding: 0; }
 .question-list > li { padding-block: .48em; border-bottom: 1px solid var(--rule); }
 .question-list .source-note { display: block; }
-/* On a phone the whole row, the question and its page label, is the link's target, and its focus ring outlines the row. */
 @media (max-width: 719px) {
   .question-list > li { position: relative; }
   .question-list a::after { content: ""; position: absolute; inset: 0; }
   .question-list a:focus-visible { outline: none; }
   .question-list a:focus-visible::after { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 3px; }
 }
-/* Each glossary and evidence-label entry is its own block: the gap between entries is wider than term to definition. */
-.glossary > div + div, #merking + dl > div + div { margin-top: 1rem; }
+.glossary > div + div { margin-top: 1rem; }
 .education-list { list-style: none; padding: 0; }
 .education-list li { padding: .6em 0; border-bottom: 1px solid var(--rule); }
 .education-list span { display: block; color: var(--muted); }
@@ -339,7 +336,6 @@ details[open] > summary { margin-bottom: .4em; }
 .summary-content { max-inline-size: 80ch; padding-block: 2em; }
 .summary-content h2 { font-size: 1.35em; margin-top: .8em; }
 .summary-content p { margin: .22em 0 .85em; text-wrap: pretty; }
-/* The cases are work in Analyseavdelingen: one level down, one accent rule. */
 .summary-cases { padding-inline-start: .8em; border-inline-start: 2px solid var(--accent); }
 .summary-case h3 { margin: 0; font-size: calc(1em + 1px); font-weight: 650; }
 .short-url { font-variant-numeric: tabular-nums; overflow-wrap: anywhere; color: var(--muted); }
@@ -358,45 +354,18 @@ code, pre, .code-viewer { font: .9em/1.55 var(--mono); }
 .code-line > a:hover, .code-line > a:focus-visible { text-decoration: underline; }
 .code-line:target { background: var(--tint); }
 .artifact-body .code-file + .code-file { margin-block-start: 1.9em; }
-.provenance dl { display: grid; gap: .65em; margin: .7em 0; }
-.artifact-image { background: #f7f7f7; border: 1px solid var(--rule); color: #16232d; padding: .65em; }
-.artifact-image img { display: block; width: 100%; height: auto; }
-.artifact-image figcaption { margin-top: .55em; font-size: .92em; }
 .file-list { list-style: none; padding: 0; }
 .file-list li { margin: .75em 0; }
-.scenario-choice { border: 1px solid var(--edge); padding: .65em; min-inline-size: 0; }
-.scenario-choice label { display: flex; align-items: center; gap: .5em; min-block-size: 44px; }
-.scenario-choice input { margin: .2em; min-inline-size: 19px; accent-color: var(--accent); }
-.scenario { margin-block: .85em; border-top: 1px solid var(--rule); padding-top: .65em; }
-.periods-monthly { display: none; }
-@media (width < 600px), print {
-  .periods-yearly { display: none; }
-  .periods-monthly { display: block; }
-  .periods-monthly table { table-layout: fixed; }
-  .periods-monthly :is(th, td) { overflow-wrap: anywhere; }
-}
-[data-art-selector] { display: inline-flex; gap: .55em; align-items: center; flex-wrap: wrap; }
 figure { margin: 1em 0; }
-.pipeline, .pipeline-domains { display: grid; gap: .7em; }
-.pipeline-node { border: 1px solid var(--rule); background: var(--surface); padding: .65em; }
-.pipeline-node p { margin-bottom: 0; }
-.diagram-caption { margin-top: .55em; }
-@media (min-width: 740px) {
-  .pipeline:not(.shared) { grid-auto-flow: column; grid-auto-columns: 1fr; }
-  .pipeline-domains { grid-template-columns: repeat(4, 1fr); }
-}
 .demo { max-inline-size: 100%; }
 .field { display: block; max-width: 100%; }
 .demo-error { border-inline-start: 3px solid var(--focus); padding-inline-start: .7em; }
 .table-scroll { margin-block: .65em; container-type: inline-size; }
 table { border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: .94em; width: 100%; }
 table caption { text-align: start; font-weight: 650; margin-block: .4em; }
-/* A wide table scrolls under its caption: the caption keeps the visible width and stays in place. */
 .table-scroll > table > caption { max-inline-size: 100cqi; position: sticky; inset-inline-start: 0; }
 th, td { border-bottom: 1px solid var(--rule); padding: .38em .5em; text-align: start; vertical-align: top; }
 .number { text-align: end; }
-/* A table of prose rows stacks in a narrow box instead of scrolling: the name and the count on one line, each other
-   cell under them, labelled with its column name except the prose. */
 @container (width < 600px) {
   .stacked, .stacked caption, .stacked tbody { display: block; }
   .stacked thead { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -421,24 +390,20 @@ th, td { border-bottom: 1px solid var(--rule); padding: .38em .5em; text-align: 
 .term-panel { position: fixed; z-index: 6; padding: .65em .82em; max-inline-size: min(28em, calc(100vw - 24px)); background: var(--surface); color: var(--ink); border: 1px solid var(--edge); box-shadow: 0 4px 18px #0003; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 @media (max-width: 860px) { .decisions { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-/* No orphan card: two or four decisions sit in two columns on wide screens, three stack in the middle range. Case pages only. */
 @media (min-width: 861px) {
   .case-body .decisions:has(> :nth-child(2):last-child), .case-body .decisions:has(> :nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (min-width: 720px) and (max-width: 860px) {
   .case-body .decisions:has(> :nth-child(3):last-child) { grid-template-columns: minmax(0, 1fr); }
 }
-/* Under 900px the facts break words beside the name, so a card stacks; paper too. */
 @media (max-width: 899px), print {
   .work-card { display: block; padding-block: .9em; }
-  /* The miniature sits beside the title, so a card is no taller than before. */
-  .work-name { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; align-items: center; }
+    .work-name { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; align-items: center; }
   .work-name > :is(h3, p) { grid-column: 1; }
   .work-glyph { grid-column: 2; grid-row: 1 / span 2; inline-size: 105px; block-size: 30px; margin: 0; }
   .work-card dl { display: grid; grid-template-columns: 1fr; margin-top: .78em; gap: .7em; }
   .card-action { margin-block-start: .8em; }
 }
-/* On a tablet the stacked facts keep a reading measure, with the miniature at its end. */
 @media screen and (min-width: 720px) and (max-width: 899px) { .work-name, .work-card dl { max-inline-size: 62ch; } }
 @media (max-width: 719px) {
   :root { --header-height: 94px; }
@@ -448,14 +413,9 @@ th, td { border-bottom: 1px solid var(--rule); padding: .38em .5em; text-align: 
   .header-inner .wordmark, .header-inner .utilities { grid-row: 1; min-block-size: 44px; }
   .site-header .nav-ask { position: fixed; inset: auto 14px 14px auto; z-index: 5; min-block-size: 44px; box-shadow: 0 3px 14px #0004; }
   :is([data-page="index"], [data-page="chat"]) .nav-ask { display: none; }
-  .site-footer:not([data-page="index"] *) { padding-block-end: 70px; }
+  .site-footer:not(:is([data-page="index"], [data-page="chat"]) *) { padding-block-end: 70px; }
   .header-inner nav { grid-column: 1 / -1; grid-row: 2; gap: min(1.2em, 3.6vw); }
   .site-header nav a, .theme summary, .language a, .theme button, .breadcrumb a, .site-footer nav a, .case-end a { min-block-size: 44px; }
-  /* The first case stays in the first screen: the checks follow the case list on phones. */
-  body[data-page="index"] main { display: flex; flex-direction: column; }
-  body[data-page="index"] main > .hero { order: -2; }
-  body[data-page="index"] main > .work { order: -1; }
-  .trial { margin-block-start: 1.7em; }
   .trial-board { padding: 14px 14px 4px; }
   .trial-cols { display: none; }
   .trial-lanes { margin-block-start: .8em; }
@@ -469,8 +429,7 @@ th, td { border-bottom: 1px solid var(--rule); padding: .38em .5em; text-align: 
   .trial-check-pre { display: inline; }
   .trial-why { display: block; grid-area: why; max-inline-size: none; margin: .45em 0 .2em; padding-inline-start: 10px; border-inline-start: 3px solid var(--focus); font-size: .92em; line-height: 1.42; }
   .trial-log :is(.trial-readout, .trial-more) { display: none; }
-  /* 44px hit areas: padding out, the same margin back, so no text moves; the focus ring stays 3px from the text. */
-  .work-name h3 a, .other-work a { position: relative; }
+    .work-name h3 a, .other-work a { position: relative; }
   .work-name h3 a { min-block-size: 44px; padding: 8px; margin: -8px; }
   .other-work a { padding: 9.5px; margin: -9.5px; }
   .work-name h3 a:focus-visible { outline-offset: -5px; }
@@ -492,16 +451,11 @@ th, td { border-bottom: 1px solid var(--rule); padding: .38em .5em; text-align: 
 h1, h2, h3, h4 { overflow-wrap: break-word; }
 @media (min-width: 720px) { .work-name h3, .work-name h3 a { overflow-wrap: normal; } }
 @media (max-width: 359px) { .work-name h3 { font-size: 1.05em; } }
-/* Case exhibits. SVG charts render 1:1 so 12px labels never shrink: they draw at their slot's width, and only the bed
-   timeline scrolls sideways on a narrow screen. */
 .showcase { margin-block-end: 1.6em; }
 .showcase h3 { margin-block-start: 1.6em; }
 .showcase-figure { margin: .8em 0; }
 .showcase-figure figcaption { font-weight: 650; margin-bottom: .35em; }
 .figure-scroll { max-inline-size: 100%; overflow-x: auto; }
-/* A box that scrolls sideways fades its content at each edge where more waits. The fade follows the scroll position
-   only, so it is no motion. The mask exists only in the keyframes: a box that does not scroll has an inactive timeline,
-   so it gets no mask and its text renders as before. Each edge's gradient is 32 px wider than the box and slides in. */
 @supports (animation-timeline: scroll()) {
   :is(.table-scroll, .figure-scroll, .code-viewer, pre) {
     mask-repeat: no-repeat;
@@ -511,12 +465,8 @@ h1, h2, h3, h4 { overflow-wrap: break-word; }
     animation: cue linear both;
     animation-timeline: --cue;
   }
-  /* The mask clips whatever is drawn outside the box, so the box's own focus ring moves inside it. */
-  :is(.table-scroll, .figure-scroll):focus-visible { outline-offset: -2px; }
-  /* Below desktop width a sticky caption keeps its text out of both faded strips: it moves clear of the start fade as
-     the table scrolls. At desktop width a code viewer keeps its look; a mask or a moving caption there changed the text
-     smoothing in Chromium, and tables and figures do not scroll at that width. */
-  @media (max-width: 1023px) {
+    :is(.table-scroll, .figure-scroll):focus-visible { outline-offset: -2px; }
+    @media (max-width: 1023px) {
     .table-scroll > table > caption { animation: cue-caption linear both; animation-timeline: --cue; }
     :is(.code-viewer, pre):focus-visible { outline-offset: -2px; }
   }
@@ -527,7 +477,6 @@ h1, h2, h3, h4 { overflow-wrap: break-word; }
   4%, 96% { mask-position: 0 0, -32px 0; }
   to { mask-image: linear-gradient(to right, transparent, #000 32px), linear-gradient(to left, transparent, #000 32px); mask-position: 0 0, 0 0; }
 }
-/* The caption's text width stays the same, so it never rewraps while it moves, and it adds no scroll width. */
 @keyframes cue-caption { from { padding-inline: 0 64px; } 4%, to { padding-inline: 32px; } }
 .figure-svg { display: block; overflow: visible; }
 .figure-svg text { fill: var(--ink); font: 13px/1 var(--sans); }
@@ -539,23 +488,17 @@ h1, h2, h3, h4 { overflow-wrap: break-word; }
 .figure-svg circle, .figure-svg rect { fill: var(--edge); }
 .figure-svg .accent { fill: var(--accent); }
 .figure-svg rect.break { fill: var(--surface); }
-/* Hit areas: a year's column in the benefits figure, a node and its label in the narrow flow. Their focus ring sits
-   inside the area, clear of the scroll box's edge. */
 .figure-svg rect:is(.ben-year-hit, .alluv-hit) { fill: transparent; }
 .figure-svg .alluv-node:has(> .alluv-hit):focus-visible { outline-offset: -2px; }
-/* The compact gevinst figure's top panel title, set like its SVG panel titles. */
 .chart-title { margin: 0 0 .3em; font-weight: 650; font-size: 12px; line-height: 1.25; }
 .figure-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: .4em 1.6em; container-type: inline-size; }
-/* Two or more panels to a row: each caption keeps two lines, so a row's charts start on one line. */
 @container (width >= calc(560px + 1.6em)) { .figure-grid figcaption { min-block-size: 2lh; } }
-/* A backtest chart takes a column narrower than 280 px and draws itself at that width (see build.mjs). */
 .figure-grid .figure-svg { max-inline-size: 100%; }
 .figure-grid .showcase-figure { margin: .4em 0; }
 .legend { display: flex; flex-wrap: wrap; gap: .3em 1.2em; list-style: none; padding: 0; color: var(--muted); font-size: .94em; }
 .legend li { display: flex; align-items: center; gap: .45em; }
 .swatch { inline-size: 14px; block-size: 10px; border-radius: 2px; background: var(--edge); }
 .swatch.accent { background: var(--accent); }
-.swatch.is-soft { opacity: .5; }
 .swatch.fact { block-size: 12px; background: var(--tint); border: 2px solid var(--accent); }
 .swatch.dim { block-size: 12px; background: var(--surface); border: 1.5px solid var(--edge); }
 .swatch.dashed { block-size: 0; border-top: 2px dashed var(--edge); background: none; border-radius: 0; }
@@ -566,7 +509,6 @@ h1, h2, h3, h4 { overflow-wrap: break-word; }
 .detail-card dl > div { display: contents; }
 .detail-card dt { margin: 0; }
 .detail-card dd { overflow-wrap: anywhere; }
-/* Budget: the timeline reads downwards on phones and across from 700px. */
 .timeline { display: grid; gap: 1em; list-style: none; padding: 0; margin: 0; }
 .timeline li { position: relative; padding-inline-start: 1.7em; }
 .timeline li::before { content: ""; position: absolute; inset: .38em auto auto .2em; inline-size: .7em; block-size: .7em; border-radius: 50%; background: var(--edge); }
@@ -582,7 +524,6 @@ h1, h2, h3, h4 { overflow-wrap: break-word; }
   .timeline li::before { inset: 0 auto auto 0; }
   .timeline li::after { inset: calc(.35em - 1px) -1.4em auto 1em; border-inline-start: 0; border-block-start: 2px solid var(--rule); }
 }
-/* Stops that carry paragraphs read downwards at every width, with the period as a label at the left from 700px. */
 .timeline.is-detailed { gap: 0; }
 .timeline.is-detailed li { padding-block-end: 1.1em; }
 .timeline.is-detailed li::after { inset-block-end: -.3em; }
@@ -596,10 +537,6 @@ h1, h2, h3, h4 { overflow-wrap: break-word; }
   .timeline.is-detailed li > strong { grid-row: 1 / span 3; }
   .timeline.is-detailed li > :is(span, p) { grid-column: 2; }
 }
-/* Bakgrunn, figure 1: one equal column per month from January 2023 (--n set by the build). A bar spans [s, e); its
-   text sits on the line above, from s, or back from e when the bar starts in the second half. Each year on the axis
-   draws its rule down the whole chart, behind the lanes; bars and labels mask it with their own fill. Borders, not a
-   gradient, so the rules also print. The period text beside each bar says how exactly its dates are known. */
 .career { margin: .4em 0 .6em; }
 .career > figcaption { font-weight: 650; }
 .career-chart { position: relative; z-index: 0; }
@@ -608,9 +545,6 @@ h1, h2, h3, h4 { overflow-wrap: break-word; }
 .career-axis li { grid-row: 1; grid-column: calc(var(--s) + 1) / -1; padding-inline-start: 6px; container-type: inline-size; }
 .career-axis li:not(.career-now)::before { content: ""; position: absolute; inset-block: 0; z-index: -1; margin-inline-start: -6px; border-inline-start: 1px solid var(--rule); }
 .career-axis .career-now { grid-column: 1 / -1; justify-self: end; padding: 0; container-type: normal; }
-/* A year tick runs from its January to the end of the axis, so its width is its distance to the end label. Where the
-   label shares the row, a tick without room for its year (26px), a gap and the widest label ("September 2027", 89px)
-   is left out, rule and all, and the label stands alone; on phones the label has its own row, so only the year must fit. */
 @container (max-width: 30px) { .career-axis li > span, .career-axis li::before { display: none; } }
 @media not screen and (max-width: 600px) {
   @container (max-width: 125px) { .career-axis li > span, .career-axis li::before { display: none; } }
@@ -624,34 +558,26 @@ h1, h2, h3, h4 { overflow-wrap: break-word; }
 .career-when { margin-inline-start: .3em; color: var(--muted); white-space: nowrap; }
 .career-bar { grid-column: calc(var(--s) + 1) / calc(var(--e) + 1); block-size: 12px; background: var(--tint); border: 2px solid var(--accent); border-radius: 2px; }
 .career-item.open .career-bar { border-inline-end: 0; border-start-end-radius: 0; border-end-end-radius: 0; }
-/* Start unknown: no start edge, a fade-in, the end of a longer period. */
 .career-item.open-start .career-bar { border-inline-start: 0; border-start-start-radius: 0; border-end-start-radius: 0; mask-image: linear-gradient(90deg, transparent, #000 50%); }
-/* Below 940px the longest labels wrap beside their bars, so every label takes the full width above its bar. */
 @media screen and (max-width: 939px) {
   .career-text, .career-item.end .career-text { grid-column: 1 / -1; justify-self: stretch; padding-inline-start: 6px; text-align: start; }
-  .career-when { display: block; margin: 0; }
+  .career-when { display: block; margin: 0; white-space: normal; }
   .career-bar { block-size: 10px; }
 }
-/* On phones a bar of one to three months is too short for a box, so bars become lines, fading out when the period
-   is ongoing. */
 @media screen and (max-width: 600px) {
   .career-axis .career-now { grid-row: 2; padding-inline-start: .5em; background: var(--page); }
   .career-bar { block-size: 4px; border: 0; border-radius: 0; background: var(--accent); }
   .career-item.open .career-bar { mask-image: linear-gradient(90deg, #000 calc(100% - 3em), transparent); }
 }
-/* Bakgrunn: the two roles across five parts of financial management. Below 1040px the five columns no longer hold the
-   Norwegian compounds, so each role becomes a grid of labelled parts (three columns, one on phones). */
 .roles { table-layout: fixed; }
 .roles caption { font-weight: 640; }
 .roles :is(thead th, th[scope="row"]) { font-weight: 650; }
 .roles td > a { font-weight: 600; }
 .roles :where(tbody) :is(th, td) { padding-block: .6em .9em; }
 .roles tbody tr:last-child > * { border-bottom: 0; }
-/* "I bruk" keeps the roles table's first column, so its columns start under "Regnskap"; on screen a gap sets it apart. */
 #i-bruk thead td:first-child { inline-size: calc(100% / 6); }
 @media screen { .table-scroll:has(> #i-bruk) { margin-block-start: 1.6em; } }
 #roller + p { text-wrap: pretty; }
-/* On screen the labelled form keeps the empty accounting cell's slot, so each part sits in the same place in both roles. */
 @media (max-width: 1039px), print {
   .table-scroll:has(> .roles) { overflow: visible; }
   .roles, .roles caption, .roles tbody { display: block; }
@@ -669,7 +595,6 @@ h1, h2, h3, h4 { overflow-wrap: break-word; }
   .roles tr { grid-template-columns: minmax(0, 1fr); }
   .roles tbody td:empty { display: none; }
 }
-/* Bakgrunn: tools in order of documented work, the name beside its sentence and its evidence. */
 .tool-list { margin: .9em 0 0; border-bottom: 1px solid var(--rule); }
 .tool-list > div { display: grid; grid-template-columns: 14rem minmax(0, 1fr); column-gap: 1.4em; padding-block: .75em; border-top: 1px solid var(--rule); }
 .tool-list dt { grid-row: span 2; margin: 0; color: var(--ink); font-size: 1em; font-weight: 650; letter-spacing: 0; line-height: 1.48; text-transform: none; }
@@ -679,13 +604,10 @@ h1, h2, h3, h4 { overflow-wrap: break-word; }
   .tool-list > div { grid-template-columns: minmax(0, 1fr); }
   .tool-list :is(dt, dd) { grid-column: 1; grid-row: auto; }
 }
-/* Budget: the module map as five layers, each opening on its modules. The summary shares the module rows' columns and
-   font size, so layer bars and module bars line up on one scale. */
 .layers { border-block-end: 1px solid var(--rule); }
 .layer { margin: 0; border-block-start: 1px solid var(--rule); }
 .layer > summary { display: grid; grid-template-columns: 1em minmax(0, 1fr) 26% 3.2em; align-items: center; gap: .05em .6em; padding: .45em .3em; list-style: none; font-size: .92em; font-weight: 400; }
 .layer > summary::-webkit-details-marker { display: none; }
-/* A drawn triangle the size of the native disclosure marker, with no text for assistive technology. */
 .layer > summary::before { content: ""; justify-self: center; border-block: .3em solid transparent; border-inline-start: .52em solid; }
 .layer[open] > summary { margin: 0; }
 .layer[open] > summary::before { rotate: 90deg; }
@@ -695,7 +617,6 @@ h1, h2, h3, h4 { overflow-wrap: break-word; }
 .layer-text { grid-column: 2 / -1; color: var(--muted); }
 .layer .module-rows { padding-block-end: .5em; }
 .layer .module-name { padding-inline-start: 1.6em; }
-/* On a phone every layer's module count goes under its name, so no row differs from the others. */
 @media (max-width: 479px) { .layer .module-name { padding-inline-start: .8em; } .layer-name .source-note { display: block; } }
 .module-rows { list-style: none; padding: 0; margin: 0; }
 .module-row { display: grid; grid-template-columns: minmax(0, 1fr) 26% 3.2em; align-items: center; gap: .6em; min-block-size: 32px; padding-inline: .3em; border-radius: 3px; text-decoration: none; font-size: .92em; transition: background-color .15s; }
@@ -706,7 +627,6 @@ h1, h2, h3, h4 { overflow-wrap: break-word; }
 .module-bar > span, .module-bar .named { display: block; block-size: 100%; background: var(--edge); border-radius: 2px; }
 .module-row.mark .module-bar > span, .module-bar .named { background: var(--accent); }
 .module-lines { text-align: end; color: var(--muted); font-variant-numeric: tabular-nums; }
-/* BI: the star schema in HTML. Shared dimensions on top, the five fact tables, each fact's own dimensions below. */
 .star { --gap: 1.6rem; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--gap) .6rem; }
 .star-shared { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .5rem; padding: .6rem; border: 1px dashed var(--rule); border-radius: 6px; }
 .star-shared > p { flex-basis: 100%; margin: 0; text-align: center; color: var(--muted); font-size: .88em; }
@@ -733,7 +653,6 @@ h1, h2, h3, h4 { overflow-wrap: break-word; }
   .star > .dim::before { inset: 50% 100% auto auto; inline-size: 1.4rem; block-size: 0; border-inline-start: 0; border-block-start: 1.5px solid var(--edge); }
   .star > .span2::before { inset: 25% 100% 25% auto; block-size: auto; border-inline-end: 0; border-block-end: 1.5px solid var(--edge); }
 }
-/* BI queries: the source column stays narrow, so the descriptions get the width. */
 .query-table thead th:nth-child(2) { inline-size: 12em; }
 .measure { margin: 0; border-top: 1px solid var(--rule); }
 .measure > summary { padding-block: .35em; }
@@ -743,17 +662,14 @@ h1, h2, h3, h4 { overflow-wrap: break-word; }
 tr[id]:target { background: var(--tint); }
 @media (max-width: 719px) { .module-row, .layer > summary, .cycle-rows > summary, .table-version > summary, .grounds summary, .star-node, .measure > summary, .code-rest > summary,
   :is(#bi-tabeller, #alle-tester, #budsjett-modultabell, .glossary-more) > summary { min-block-size: 44px; } }
-/* A disclosed table's title reads like the caption of the open table beside it. */
 .table-version > summary { font-size: .94em; }
 @media (prefers-reduced-motion: reduce) {
-  /* The scroll boxes are left out: their edge fade follows the scroll position and moves nothing over time. */
-  .module-row, .star-node, .figure-svg *, .chart-frame :not(.figure-scroll), .corridor-dot, .kildetak * {
+    .module-row, .star-node, .figure-svg *, .chart-frame :not(.figure-scroll), .corridor-dot, .kildetak * {
     transition-duration: 0s !important;
     animation-duration: 0s !important;
   }
 }
 @page { size: A4; margin: 15mm; }
-/* Openings, the forecast's two dates, notes under figures and small controls. */
 .site-header nav a[aria-current]:not(.nav-ask) { box-shadow: inset 0 -2px var(--accent); }
 :is(h1, h2, h3, h4)[tabindex="-1"] { inline-size: fit-content; max-inline-size: 100%; }
 .work-card:hover, .work-card:focus-within { border-block-start-color: var(--accent); }
@@ -762,7 +678,6 @@ tr[id]:target { background: var(--tint); }
 .case-question .question { font-family: var(--serif); font-size: 1.3em; font-weight: 600; line-height: 1.2; }
 .jump-links { display: flex; flex-wrap: wrap; gap: 0 1.2em; }
 .jump-links a { display: inline-flex; align-items: center; min-block-size: 32px; }
-/* The in-page index on the case pages and the code page: one wrapping line of plain links, not sticky, gone in print. */
 .section-index { display: flex; flex-wrap: wrap; gap: 0 1.1em; margin-block: 1.1em 0; font-size: .92em; }
 .section-index a { display: inline-flex; align-items: center; min-block-size: 32px; }
 @media (max-width: 719px) { .section-index { gap: 0 .9em; } .section-index a { min-block-size: 44px; } }
@@ -780,11 +695,8 @@ tr[id]:target { background: var(--tint); }
   .cutoff-gap { padding: .35em 0 .35em 1.3em; text-align: start; }
   .cutoff-gap::after { inset: 0 auto 0 .45em; border-block-start: 0; border-inline-start: 2px dashed var(--edge); }
 }
-/* Prognose: the published copy's architecture as the README draws it. Inputs on the left, the chain on the right; on a
-   phone each input sits above its target and the chain runs down a rail. Every line is a border, so it prints. */
 .arch-flow { list-style: none; margin: 0; padding: 0; --gap: .75rem; --down: 1.75rem; --edge-c: var(--muted); }
 .arch-row { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 2.5rem minmax(0, 1.5fr); align-items: center; margin: 0 0 var(--gap); }
-/* The one downward arrow gets room for a shaft as long as the side arrows' before its head. */
 .arch-row:first-child { margin-block-end: var(--down); }
 .arch-node { position: relative; z-index: 1; display: flex; flex-direction: column; row-gap: .1rem; padding: .35rem .6rem;
   border: 1px solid var(--rule); border-radius: 5px; background: var(--surface); min-inline-size: 0; hyphens: auto; }
@@ -816,15 +728,12 @@ tr[id]:target { background: var(--tint); }
 @media (max-width: 719px) {
   .jump-links a, .copy-button, .print-button, .tool-links a, body[data-page="ki"] .reading > section > a { min-block-size: 44px; }
   .tool-links a, body[data-page="ki"] .reading > section > a { display: inline-flex; align-items: center; }
-  /* Each link in the roles and the figure gets a box of its own, at least 44px tall, so no hit area reaches over another
-     link's line. The focus ring sits inside the box, clear of the small labels around it and of the text. */
-  .roles :is(td, th) > a, .career-text > a { display: flex; align-items: center; min-block-size: 44px; padding: 10px 3px; margin-inline: -3px; outline-offset: -2px; }
+    .roles :is(td, th) > a, .career-text > a { display: flex; align-items: center; min-block-size: 44px; padding: 10px 3px; margin-inline: -3px; outline-offset: -2px; }
   .roles :is(td, th) > a { inline-size: fit-content; }
   .career-text > a { display: inline-flex; }
   .roles td { padding-block-start: 1.3em; }
   .career-lane ol { row-gap: 4px; }
-  /* A 44px target on the board's example link; the negative margin keeps the line where it was. */
-  .trial-why a { display: inline-block; padding-block: 11px; margin-block: -11px; }
+    .trial-why a { display: inline-block; padding-block: 11px; margin-block: -11px; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .work-card { transition: border-color .15s; }
@@ -832,7 +741,6 @@ tr[id]:target { background: var(--tint); }
   .module-bar > span { transform-origin: left; transition: transform .45s ease-out; }
   @starting-style { .module-bar > span { transform: scaleX(0); } }
 }
-/* Budget cycle: three steps in a row, the inputs beside the reconciliation statement, every row in one disclosure. */
 .cycle-steps { list-style: none; padding: 0; margin: 1em 0 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: .8em 1.6em; }
 .cycle-steps > li { padding-block-start: .6em; border-block-start: 1px solid var(--rule); }
 .cycle-steps h4 { margin: 0 0 .3em; }
@@ -842,9 +750,6 @@ tr[id]:target { background: var(--tint); }
 @media (min-width: 1040px) { .cycle-run:has(> .cycle-panel:not([hidden])) { grid-template-columns: minmax(0, 25rem) minmax(0, 1fr); } }
 .cycle .sum-row > * { font-weight: 650; border-block-start: 1px solid var(--edge); }
 .cycle-panel { display: flex; flex-wrap: wrap; align-content: start; gap: .6em .9em; }
-/* FTEs and consumables side by side; the longer label wraps on phones. Label, input and error share three rows across
-   the fieldset through subgrid, so both inputs stay on one line whatever the label length or a field's error. An error
-   message takes its column's width. */
 .cycle-panel fieldset { display: grid; grid-template-columns: max-content minmax(0, max-content); gap: .4em .7em; min-inline-size: 0; margin: 0; padding-block-end: .3em; border: 1px solid var(--edge); border-radius: 4px; }
 @media (max-width: 359px) { .cycle-panel fieldset { grid-template-columns: minmax(0, 1fr); } }
 .cycle-panel .field { display: grid; grid-row: span 3; grid-template-rows: subgrid; }
@@ -860,7 +765,6 @@ tr[id]:target { background: var(--tint); }
 .cycle-delta:empty { display: none; }
 .cycle-rows { margin-block: 0; }
 .cycle-blocked { color: var(--muted); }
-/* The statement: label, amount and check share one grid through subgrid, so every amount lines up; hairlines between lines. */
 .statement-box { container: statement / inline-size; }
 .statement { display: grid; grid-template-columns: minmax(0, 1fr) max-content minmax(9.5em, max-content); column-gap: 1.1em; max-inline-size: 44rem; font-variant-numeric: tabular-nums; }
 .statement > *, .st-changes > li, .st-line { grid-column: 1 / -1; }
@@ -894,18 +798,15 @@ tr[id]:target { background: var(--tint); }
 .st-months li span { display: block; color: var(--muted); }
 .st-for { margin: 0 0 .15em; font-size: .88em; font-weight: 650; }
 .st-months .st-note { max-inline-size: none; margin: .45em 0 0; color: var(--muted); font-size: .88em; }
-/* Twelve months in one row when they fit, else two rows of six (or three of four for the longest amounts). */
 @container statement (width < 560px) { .st-months ol { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
 @container statement (width < 680px) { .st-months ol.is-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
 @container statement (width < 780px) { .st-months ol.is-7 { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
 @container statement (width < 390px) { .st-months ol.is-7 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @container statement (width < 330px) { .st-months ol.is-6 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-/* Narrow: the checks go under their amounts and the bars keep a slim column of their own on each changed line. */
 @container statement (width < 460px) {
   .statement { grid-template-columns: minmax(0, 1fr) max-content 2.4em; column-gap: .7em; }
   .st-check { grid-column: 1 / 3; justify-self: end; }
 }
-/* Analytical controls stay compact (34px, above the 24px WCAG 2.2 minimum); site navigation keeps 44px on touch. */
 :is(.cycle-panel, .report-panel, .time-panel, .ladder-panel, .benefit-panel, .allocation-panel, .kildetak-controls) :is(button, input[type="text"], input[type="search"]),
 .chips button {
   min-block-size: 34px;
@@ -913,14 +814,11 @@ tr[id]:target { background: var(--tint); }
   font-size: .92em;
   font-variant-numeric: tabular-nums;
 }
-/* BI selection: a hierarchy slicer, a calendar of which months each fact table covers, and four measure cards. */
 .report-panel { display: grid; gap: .5em; margin-block: .8em; }
 .slicer { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4em 1.2em; min-inline-size: 0; max-inline-size: 34em; margin: 0; padding: .3em .8em .8em; border: 1px solid var(--edge); border-radius: 4px; }
 .slicer > button { grid-column: 1 / -1; justify-self: start; }
 .slicer-branch { display: grid; justify-items: start; gap: .4em; min-inline-size: 0; padding-inline-start: .8em; border-inline-start: 2px solid var(--rule); }
 .slicer-branch div { display: flex; flex-wrap: wrap; gap: .4em; padding-inline-start: .8em; }
-/* At 900 px and wider the actions stand in a column beside the organisation, the month chips under it: the panel
-   then reads left column, right column, in the same order as the markup. */
 @media (min-width: 900px) {
   .report-panel { grid-template-columns: minmax(0, 34em) minmax(14em, 1fr); column-gap: 1em; align-items: start; }
   .report-panel > .slicer { grid-area: 1 / 1; }
@@ -938,15 +836,10 @@ tr[id]:target { background: var(--tint); }
 .fresh-cal td.off { color: var(--muted); font-style: italic; }
 .fresh-cal .is-selected { outline: 2px solid var(--accent); outline-offset: -2px; }
 .cal-mark { display: block; color: var(--muted); font-size: max(12px, .78em); font-style: normal; line-height: 1.2; }
-/* On a phone the calendar fits its box: tighter cells, the names on one line where the box allows (broken after "fact_"
-   below that), and the two in-cell marks in one key line under the table. The month columns are too narrow for a ring
-   with room around "ingen", so the chosen month is a tinted column under an accent bar. The key line's base rule must
-   come before the query, which only reaches inside the box. */
 .cal-marks { display: none; }
 @container (width < 520px) {
   .fresh-cal { min-inline-size: 0; font-size: 13px; }
-  /* At 320 px a month column is about 31 px; the widest month name (13 px) takes about 25. */
-  .fresh-cal :is(th, td):first-child { inline-size: clamp(72px, calc(100cqi - 6 * 34px), 104px); padding-inline: 3px; }
+    .fresh-cal :is(th, td):first-child { inline-size: clamp(72px, calc(100cqi - 6 * 34px), 104px); padding-inline: 3px; }
   .fresh-cal :is(th, td):not(:first-child) { padding-inline: 0; }
   .fresh-cal td { font-size: 12px; }
   .fresh-cal .cal-mark { display: none; }
@@ -964,8 +857,6 @@ tr[id]:target { background: var(--tint); }
 .kpi-card code { overflow-wrap: anywhere; }
 .kpi-trace ul { padding-inline-start: 1.1em; }
 .kpi-trace li { margin-block: .3em; }
-/* BI: the absence card (with the Mekko) and the economy card (with its figure) take full rows, so staffing and DRG
-   pair up below them. */
 .kpi-card--wide { grid-column: 1 / -1; }
 .mekko-svg text { font-size: 12px; }
 .mekko-svg text.mekko-rate { paint-order: stroke; stroke: var(--surface); stroke-width: 3px; stroke-linejoin: round; }
@@ -980,8 +871,6 @@ tr[id]:target { background: var(--tint); }
 .mekko-gap { font-weight: 650; margin-block: .4em .2em; }
 .mekko-key { list-style: none; padding: 0; margin: .4em 0 .25em; display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: .25em 1em; font-size: .9em; color: var(--muted); font-variant-numeric: tabular-nums; }
 .mekko-key strong { color: var(--ink); }
-/* Under the chart a unit line reads as one sentence; where the card holds the full 640 px chart and the list
-   (1224 px and wider: the page width stops growing there), the list stands beside the chart in aligned columns. */
 @media (min-width: 1224px) {
   [data-bi-mekko] { display: grid; grid-template-columns: minmax(0, 640px) max-content; column-gap: 1.25em; justify-content: start; }
   [data-bi-mekko] > * { grid-column: 1; }
@@ -990,8 +879,6 @@ tr[id]:target { background: var(--tint); }
   .mekko-key li > span { text-align: end; }
   .mekko-key li > span:last-child { text-align: start; }
 }
-/* Økonomi: the bridge (drawn at its slot's width by report.js) with its caption, and the month table beside it from
-   900 px, under it below that. The table's 21em column wraps two headers and keeps all five columns in view. */
 .fin-viz { display: grid; gap: .4em 2em; align-items: start; }
 .fin-fig { min-inline-size: 0; }
 .fin-viz > .table-scroll { margin-block: 0; }
@@ -1007,8 +894,6 @@ tr[id]:target { background: var(--tint); }
 .fin-table { inline-size: auto; font-size: .75em; }
 .fin-table :is(th, td) { padding-inline: .3em; }
 .fin-table tr.is-selected > * { font-weight: 650; }
-/* In a narrow card each month takes two lines, budget over actuals and the period variance over avvik_ub, so all
-   five columns stay in view without scrolling. */
 @container (width < 340px) {
   .fin-table, .fin-table :is(caption, thead, tbody) { display: block; }
   .fin-table tr { display: grid; grid-template-columns: 4.4em minmax(0, 1fr) minmax(0, 1fr); padding-block: .3em; border-bottom: 1px solid var(--rule); }
@@ -1024,7 +909,6 @@ tr[id]:target { background: var(--tint); }
 @media (prefers-reduced-motion: no-preference) {
   .mekko-svg :is(.mekko-bar, .mekko-pool, .mekko-mean) { transition: all .18s ease-out; }
 }
-/* Shared chart frame, range control row, floating tooltip and 2-token editorial code tinting. */
 .time-control-row { display: flex; flex-wrap: wrap; align-items: center; gap: .5em .85em; }
 .time-control-row input[type="range"] { flex: 1 1 14rem; max-inline-size: 24rem; accent-color: var(--accent); min-block-size: 34px; border: 0; background: transparent; padding: 0; }
 .chart-frame { position: relative; margin-block: .75em .3em; }
@@ -1046,14 +930,12 @@ tr[id]:target { background: var(--tint); }
 .chart-caption { margin-block: .25em .8em; }
 .code-line .tok-com { color: var(--muted); font-style: italic; }
 .code-line .tok-kw { color: var(--accent); font-weight: 600; }
-/* Prognose: scrubbable bed-occupancy timeline and the four-gate parity ladder. */
 .time-panel, .ladder-panel { display: grid; gap: .6em; margin-block: .8em; }
 .stepper { display: inline-flex; align-items: center; gap: .4em; }
 .stepper output { min-inline-size: 4.5em; text-align: center; font-variant-numeric: tabular-nums; font-weight: 600; }
 .cutoff-chip { display: inline-block; padding: .2em .6em; background: var(--tint); border: 1px solid var(--rule); border-radius: 4px; font: 600 .88em/1.3 var(--mono); color: var(--ink); font-variant-numeric: tabular-nums; }
 .time-status, .ladder-status { font-weight: 650; }
 .time-svg text, .time-labels text { font-size: 12px; }
-/* The bed and census labels stay put in their own column while the plot scrolls beside them. */
 .time-frame { display: grid; grid-template-columns: 44px minmax(0, 1fr); }
 .time-svg .hatch-line { stroke: var(--edge); stroke-width: 1.5; }
 .time-svg rect.band { fill: var(--tint); opacity: .75; }
@@ -1074,8 +956,6 @@ tr[id]:target { background: var(--tint); }
 .time-svg line.now { stroke: var(--accent); stroke-width: 2.5; }
 .time-svg rect.t-handle { fill: transparent; cursor: ew-resize; touch-action: none; }
 .time-svg rect.t-handle:focus-visible { outline: 2px solid var(--focus); }
-/* Touch: a transparent stroke on the handle's long sides (the dashes match its 14 by 110) makes a 44 px hit area.
-   The focus ring is drawn round the stroke, so its 3 px offset gives back half the stroke. */
 @media (pointer: coarse) {
   .time-svg rect.t-handle { stroke: transparent; stroke-width: 30; stroke-dasharray: 0, 14, 110, 14, 110, 0; }
   .time-svg rect.t-handle:focus-visible { outline-offset: -12px; }
@@ -1089,13 +969,10 @@ tr[id]:target { background: var(--tint); }
 .swatch.stay-nya { background: var(--page); border: 1px dashed var(--edge); }
 .swatch.stay-later { background: transparent; border: 1px dashed var(--edge); }
 .model-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: .6em 1.2em; padding: .75em .9em; background: var(--page); border: 1px solid var(--rule); border-radius: 4px; margin-block: .6em; }
-/* Labels may wrap to two lines; the values share one baseline at the bottom of the row. */
 .model-row > div { display: flex; flex-direction: column; }
 .model-row dd { margin-block-start: auto; font-weight: 600; font-variant-numeric: tabular-nums; }
 .model-row code { font-size: 1em; }
 .model-row dt code { text-transform: none; letter-spacing: 0; }
-/* At 320 px the longest word of each en column (the date, a census word, "(label_cutoff)") plus .3em padding came to
-   .9 px more than the box, so it scrolled by 1 px under its cue. */
 @media (max-width: 479px) { #table-prognose-belegg :is(th, td) { padding-inline: .25em; } }
 .gate-ladder { list-style: none; padding: 0; margin: .8em 0; display: grid; gap: .45em; }
 .gate { display: grid; grid-template-columns: 6.2em minmax(0, 1fr); gap: .15em .8em; padding: .55em .75em; background: var(--surface); border: 1px solid var(--rule); border-inline-start: 3px solid var(--edge); border-radius: 4px; }
@@ -1109,11 +986,8 @@ tr[id]:target { background: var(--tint); }
 @media (prefers-reduced-motion: no-preference) {
   .time-svg:not(.is-dragging) :is(.cut, .now, .band) { transition: all .18s ease-out; }
 }
-/* Gevinst: two-panel split-unit budget (kr) and freed-time (hours) SVG. */
 .benefit-panel { display: grid; gap: .6em; margin-block: .8em; }
 .benefit-status { font-weight: 650; }
-/* Phones: the readout (no focus, so Tab order is unchanged) follows the first control; on bi and utfyllende the second,
-   the month row and the weight sum. */
 @media screen and (max-width: 719px) {
   .js :is(.time-demo, .benefits-demo, .report, .allocation-demo) { display: flex; flex-direction: column; }
   .js :is(.time-panel, .benefit-panel, .report-panel, .allocation-panel) { display: contents; }
@@ -1151,12 +1025,11 @@ tr[id]:target { background: var(--tint); }
 @media (prefers-reduced-motion: no-preference) {
   .benefit-svg :is(rect, path, circle, g) { transition: opacity .2s ease-out; }
 }
-/* STE: 4-branch audit cards, fixed-order alluvial SVG and responsive HTML sensitivity corridors. */
 .allocation-panel { display: grid; gap: .6em; margin-block: .8em; }
 .ste-sliders { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: .55em 1.2em; }
 .ste-slider label { display: block; font-weight: 600; font-size: .92em; }
 .ste-slider-row { display: flex; align-items: center; gap: .55em; }
-.ste-slider-row input[type="range"] { flex: 1 1 auto; accent-color: var(--accent); min-block-size: 34px; border: 0; background: transparent; padding: 0; }
+.ste-slider-row input[type="range"] { flex: 1 1 auto; min-inline-size: 0; accent-color: var(--accent); min-block-size: 34px; border: 0; background: transparent; padding: 0; }
 .ste-slider-row output { min-inline-size: 6.2em; text-align: end; font-variant-numeric: tabular-nums; font-size: .9em; color: var(--muted); }
 .allocation-status { font-weight: 650; }
 .alluvial-svg text { font-size: 12px; }
@@ -1207,22 +1080,16 @@ tr[id]:target { background: var(--tint); }
   .alluvial-svg path.alluv-ribbon { transition: opacity .18s ease-out; }
   .corridor-dot { transition: inset-inline-start .18s ease-out; }
 }
-/* Hidden-by-default /ki?vis=kildetak source-ceiling diff (zero visual effect when [hidden]). */
 body[data-page="ki"] .reading, body[data-page="bakgrunn"] .reading, body[data-page="utfyllende"] .reading { max-inline-size: none; }
 body[data-page="bakgrunn"] .reading > section > :not(.career, .table-scroll, .tool-list) { max-inline-size: 78ch; }
-/* Utfyllende: the 2023 period's timeline, its four blocks and the date line use the full width, as the case figures do;
-   the rest keeps the reading column. */
 body[data-page="utfyllende"] .reading > section > :not(p, .showcase-figure, .divisional) { max-inline-size: 78ch; }
 body[data-page="utfyllende"] #klinikkokonomi ~ .eyebrow { max-inline-size: none; }
-/* Utfyllende: the four 2023 blocks stack on phones and sit two by two from 900px, ruled like the case decisions. */
 .divisional > section { margin-block: 1.8em 0; }
 @media (min-width: 900px) {
   .divisional { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2.4em; row-gap: 1.1em; margin-block-start: 1.4em; }
   .divisional > section { margin: 0; border-top: 1px solid var(--edge); padding-block: .9em; }
 }
 body[data-page="ki"] .reading > :not(p, .kildetak, .ki-flow, .ki-wide) { max-inline-size: 78ch; }
-/* KI: the agents' workspace and the worked example share one run: a rail with numbered nodes on phones and in the
-   example, four columns from 1220px with the step heads above the run line and the mechanisms below it. */
 .ki-steps, .ki-run { list-style: none; margin: 1.1em 0 .4em; padding: 0; }
 .ki-step { position: relative; padding: 0 0 1.4em 44px; }
 .ki-step:not(:last-child)::before { content: ""; position: absolute; inset: 14px auto 0 13px; border-inline-start: 2px solid var(--edge); }
@@ -1235,12 +1102,9 @@ body[data-page="ki"] .reading > :not(p, .kildetak, .ki-flow, .ki-wide) { max-inl
 .ki-band { display: none; }
 .ki-mechs, .ki-gates { list-style: none; display: grid; gap: .5em; margin: .6em 0 0; padding: 0; }
 .ki-mech { display: grid; align-content: start; gap: .15em; padding: .5em .75em .6em; background: var(--surface); border: 1px solid var(--rule); border-radius: 4px; font-size: .9em; line-height: 1.42; }
-/* Step 4's comparison comes from the case, not the workspace set-up: same card, dashed edge. */
 .ki-mech.ki-reported { border-style: dashed; border-color: var(--edge); }
-/* Beside the longer comparison card, the one-line integrator card keeps its own height. */
 .ki-flow .ki-step:last-child .ki-mech:not(.ki-reported) { align-self: start; }
 .ki-mechs { grid-template-columns: minmax(0, 1fr); }
-/* Fagregler: one row per rule, its diamond on the first line and the links under the rule text. */
 .ki-gates { gap: .35em; margin: .15em 0 0; }
 .ki-gates > li { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: .5em; }
 .ki-gate { inline-size: .8em; block-size: .8em; margin-block-start: .31em; fill: var(--surface); stroke: var(--edge); stroke-width: 1.5; }
@@ -1258,8 +1122,7 @@ body[data-page="ki"] .reading > :not(p, .kildetak, .ki-flow, .ki-wide) { max-inl
   .ki-flow .ki-step > * { grid-column: 1; }
   .ki-flow .ki-step::before { content: none; }
   .ki-flow .ki-head { grid-row: 1; align-content: start; padding: 0 24px 12px 0; }
-  /* The return path: a dashed bracket from the last node back to node 2, its label on the line over step 3. */
-  .ki-flow .ki-band { display: block; grid-row: 2; position: relative; border: 0 dashed var(--edge); border-block-start-width: 1.5px; }
+    .ki-flow .ki-band { display: block; grid-row: 2; position: relative; border: 0 dashed var(--edge); border-block-start-width: 1.5px; }
   .ki-flow .ki-step:nth-child(2) .ki-band { margin-inline-start: 13.25px; border-inline-start-width: 1.5px; }
   .ki-flow .ki-step:nth-child(2) .ki-band::after { content: ""; position: absolute; inset: auto auto -1px -5.75px; border: 5px solid transparent; border-block-start: 7px solid var(--edge); border-block-end: 0; }
   .ki-flow .ki-step:last-child .ki-band { inline-size: 14.75px; border-inline-end-width: 1.5px; }
@@ -1270,7 +1133,6 @@ body[data-page="ki"] .reading > :not(p, .kildetak, .ki-flow, .ki-wide) { max-inl
   .ki-flow .ki-mechs { grid-row: 4; align-content: start; margin: 18px 24px 0 0; }
   .ki-flow .ki-step:last-child .ki-mechs { margin-inline-end: 0; }
 }
-/* The worked example rides the same rail; its README sentences are quoted, its code cut from the zip. */
 .ki-example { margin-block: 1.6em 1em; }
 .ki-run .ki-head { margin-block-end: .35em; }
 .ki-quotes { display: grid; gap: .6em; margin-block-end: .7em; }
@@ -1287,7 +1149,6 @@ body[data-page="ki"] .reading > :not(p, .kildetak, .ki-flow, .ki-wide) { max-inl
 }
 .ki-links { display: flex; flex-wrap: wrap; gap: .6em; }
 @media (min-width: 720px) { .ki-quotes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-/* How much structure the task gets: three plain rows, the level leading each. */
 .ki-stairs { list-style: none; max-inline-size: var(--measure); margin: .8em 0 1em; padding: 0; }
 .ki-stairs li { padding: .45em 0; border-block-end: 1px solid var(--rule); }
 .kildetak {
@@ -1399,8 +1260,7 @@ body[data-page="ki"] .reading > :not(p, .kildetak, .ki-flow, .ki-wide) { max-inl
 }
 @media print {
   .side-question { display: none; }
-  /* Paper is always light, also under a manual or system dark theme (the :not() entry matches the dark block's specificity). */
-  :root, :root:not([data-theme="lys"]), :root[data-theme="mork"] {
+    :root, :root:not([data-theme="lys"]), :root[data-theme="mork"] {
     color-scheme: light !important;
     --page: #FFFFFF;
     --surface: #FFFFFF;
@@ -1419,26 +1279,20 @@ body[data-page="ki"] .reading > :not(p, .kildetak, .ki-flow, .ki-wide) { max-inl
   .divisional > section { break-inside: avoid; }
   #kontakt ~ a:last-child { display: inline-block; margin-block-end: .8em; }
   .career, .roles tr, .tool-list > div { break-inside: avoid; }
-  /* On paper the analytics row's links fill from the first column. */
-  .roles tbody td:empty { display: none; }
-  /* Paper keeps the white masks behind labels and bars, so the year rules stop at them; the bars print as borders only. */
-  .career-item, .st-bar > span, .module-bar, .module-bar > span, .module-bar .named, .swatch, .timeline li::before { print-color-adjust: exact; }
-  /* Paper shows the word in every filled calendar cell, so a filled cell does not print blank beside "ingen". */
-  .fresh-cal td.on .visually-hidden { position: static; width: auto; height: auto; margin: 0; overflow: visible; clip-path: none; white-space: normal; }
+    .roles tbody td:empty { display: none; }
+    .career-item, .st-bar > span, .module-bar, .module-bar > span, .module-bar .named, .swatch, .timeline li::before { print-color-adjust: exact; }
+    .fresh-cal td.on .visually-hidden { position: static; width: auto; height: auto; margin: 0; overflow: visible; clip-path: none; white-space: normal; }
   .career-bar { background: var(--page); }
   .site-header, .skip, .breadcrumb, .section-index, .case-end, .site-footer nav, .site-footer p:not(.short-url),
-  .term-panel, .term-helper, .hero .lead + a, .card-action, .code-viewer { display: none !important; }
+  .term-panel, .term-helper, .hero-work, .card-action, .code-viewer { display: none !important; }
   a, .short-url, .synthetic, .evidence-label, .source-note, .identity-strip { color: black; }
   .site-footer { padding: .35em 0 0; border-color: #aaa; }
-  /* The URL does not start a sheet on its own: a closed disclosure is a screen control, and the last block keeps no
-     trailing margin (Chromium ignores break-before: avoid on the footer). */
-  .grounds:not([open]) { display: none; }
+    .grounds:not([open]) { display: none; }
   .case-body > .examine, .reading > section:last-child > :last-child { margin-block-end: 0; }
   main { padding-bottom: 0; }
   h1 { font-size: 25pt; }
   h2 { font-size: 16pt; break-after: avoid; }
   .role-box, .evidence-panel { background: white; border-color: #777; }
-  .case-body > section:not(.examine, .frame, .role-box), .artifact-body .case-end { display: none; }
   .summary-content { padding: 0; }
   .summary-content h2 { font-size: 14pt; }
   .summary-content section { break-inside: avoid; }
@@ -1454,29 +1308,21 @@ body[data-page="ki"] .reading > :not(p, .kildetak, .ki-flow, .ki-wide) { max-inl
   .copy-button, .copy-status, .print-button, .jump-links, .cycle-panel, .report-panel, .glossary-more > summary,
   .time-panel, .ladder-panel, .benefit-panel, .allocation-panel, .chart-tooltip, #kildetak, .trial { display: none !important; }
   .term-inline { min-height: 0; text-decoration: none; }
-  /* Paper shows every column, so nothing fades and no caption moves. */
-  .table-scroll, .figure-scroll, .table-scroll > table > caption, pre { overflow: visible; animation: none; }
+    .table-scroll, .figure-scroll, .table-scroll > table > caption, pre { overflow: visible; animation: none; }
   .showcase-figure { break-inside: avoid; }
   .showcase-figure.ki-flow { break-inside: auto; }
   .ki-step { break-inside: avoid; }
-  /* A code excerpt prints with its heading, label and note or not at all; a block that holds only excerpts or code
-     listings goes with them, and so does the closed list of test functions. */
-  .code-file, .code-only, #alle-tester { display: none; }
-  .arch-node, .kpi-card { break-inside: avoid; }
-  /* The economy card may split between its bridge and its month table; no title or summary ends a page. */
-  .kpi-card--wide:has(.fin-viz) { break-inside: auto; }
+    .code-file, .code-only, #alle-tester { display: none; }
+  .arch-node, .kpi-card, .decision { break-inside: avoid; }
+    .kpi-card--wide:has(.fin-viz) { break-inside: auto; }
   .fin-fig, .fin-viz > .table-scroll { break-inside: avoid; }
   h3, h4, .cal-title, .table-version > summary, .roles caption, .work-name, .work-card dt { break-after: avoid; }
   .fin-table { font-size: 9pt; }
   code { font-size: max(9pt, .9em); }
   .ki-run .evidence-link { min-block-size: 0; padding: 0; background: none; border: 0; text-decoration: underline; }
   .figure-svg { max-width: 100%; height: auto; }
-  /* The label column and the plot scale by one factor, so each label stays level with its row. */
-  .time-frame { grid-template-columns: minmax(0, 44fr) minmax(0, 704fr); }
+    .time-frame { grid-template-columns: minmax(0, 44fr) minmax(0, 704fr); }
   .time-frame .figure-svg { inline-size: 100%; block-size: auto; }
   .module-row, .star-node, .ki-gate-link { min-block-size: 0; }
   .ki-gate-link + .ki-gate-link { margin-block-start: 0; }
-  .scenario-choice, .scenario:not(.scenario-baseline), .source-module .code-viewer { display: none !important; }
-  .scenario-baseline, .scenario-baseline [data-art-panel] { display: block !important; }
-  .scenario [data-art-selector] { display: none; }
 }

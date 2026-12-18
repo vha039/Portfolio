@@ -56,11 +56,14 @@ function position() {
   const rect = trigger.getBoundingClientRect();
   const width = document.documentElement.clientWidth;
   const height = window.innerHeight;
+  // The panel stays below the sticky header, and goes when its term has scrolled out of view.
+  const head = document.querySelector(".site-header")?.getBoundingClientRect().bottom || 0;
+  if (rect.bottom < head || rect.top > height) { close(); dismissed = null; return; }
   const box = panel.getBoundingClientRect();
   const below = rect.bottom + 8;
   const top = below + box.height <= height - 16 ? below : rect.top - box.height - 8;
   panel.style.left = Math.max(16, Math.min(rect.left, width - box.width - 16)) + "px";
-  panel.style.top = Math.max(16, Math.min(top, height - box.height - 16)) + "px";
+  panel.style.top = Math.max(head + 8, Math.min(top, height - box.height - 16)) + "px";
 }
 function open(button, explicit = false) {
   cancelTimers();

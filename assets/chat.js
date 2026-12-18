@@ -102,7 +102,7 @@ function markdown(source) {
   return out;
 }
 
-/* The wave between the two names shows the choice: its swell sits by the chosen model, High adds strands,
+/* The wave between the two names shows the choice: its swell sits by the chosen model, the deeper level adds strands,
    and it runs while an answer is on its way. */
 const wave = find("wave"), strands = [...wave.querySelectorAll("path")];
 const now = { at: 0, edge: 0, depth: 0, swell: 1, kick: 0, phase: 0 };
@@ -149,7 +149,8 @@ function drawChoice() {
   app.dataset.level = choice.level;
   for (const radio of radios) radio.checked = radio.value === choice.model;
   depth.setAttribute("aria-checked", String(choice.level === "high"));
-  find("maker").textContent = engines[choice.model].maker;
+  // The recipient is named by the upload button, beside waiting files and under the composer.
+  for (const node of app.querySelectorAll("[data-maker]")) node.textContent = engines[choice.model].maker;
   tune.classList.toggle("is-on", Boolean(choice.custom));
   find("tune-state").textContent = choice.custom ? ("på") : "";
   moveWave();
@@ -202,21 +203,25 @@ async function addFiles(list) {
 }
 const chip = (file) => make("span", { className: "chat-file" }, icon("file"), make("span", {}, file.name));
 function drawTray() {
+  const maker = make("span", {}, engines[choice.model].maker);
+  maker.dataset.maker = "";
   tray.replaceChildren(...pending.map((file) => {
     const item = chip(file), drop = make("button", { type: "button", title: ("Fjern") }, icon("close"));
     drop.setAttribute("aria-label", ("Fjern") + " " + file.name);
     drop.addEventListener("click", () => { pending = pending.filter((f) => f !== file); drawTray(); box.focus(); });
     item.append(drop);
     return item;
-  }));
+  }), make("span", { className: "chat-to" }, ("Sendes til") + " ", maker));
   tray.hidden = !pending.length;
 }
+// However a file arrives, the usual question about it is filled in, ready to send or change.
+const bring = async (files) => { await addFiles(files); if (pending.length && !box.value.trim()) box.value = ("Hvor godt passer Vegard til denne stillingen?"); grow(); box.focus(); };
 find("attach").addEventListener("click", () => picker.click());
-picker.addEventListener("change", async () => { await addFiles(picker.files); picker.value = ""; if (pending.length && !box.value.trim()) box.value = ("Hvor godt passer Vegard til denne stillingen?"); grow(); box.focus(); });
-box.addEventListener("paste", (event) => { if (event.clipboardData.files.length) { event.preventDefault(); addFiles(event.clipboardData.files); } });
+picker.addEventListener("change", async () => { await bring([...picker.files]); picker.value = ""; });
+box.addEventListener("paste", (event) => { if (event.clipboardData.files.length) { event.preventDefault(); bring([...event.clipboardData.files]); } });
 app.addEventListener("dragover", (event) => { if ([...event.dataTransfer.types].includes("Files")) { event.preventDefault(); app.classList.add("is-drop"); } });
 app.addEventListener("dragleave", (event) => { if (!app.contains(event.relatedTarget)) app.classList.remove("is-drop"); });
-app.addEventListener("drop", (event) => { if (!event.dataTransfer.files.length) return; event.preventDefault(); app.classList.remove("is-drop"); addFiles(event.dataTransfer.files); });
+app.addEventListener("drop", (event) => { if (!event.dataTransfer.files.length) return; event.preventDefault(); app.classList.remove("is-drop"); bring([...event.dataTransfer.files]); });
 
 /* Saved chats */
 const day = new Intl.DateTimeFormat(english ? "en-GB" : "nb-NO", { day: "numeric", month: "short" });
@@ -242,6 +247,8 @@ function show(entry) {
   chat = entry || { id: String(Date.now()) + Math.random().toString(36).slice(2, 7), title: "", updated: 0, messages: [] };
   choice.current = entry ? entry.id : "";
   remember();
+  // A chat saved before files were tied to a provider: a file has gone to every model that answered after it.
+  chat.messages.forEach((m, i) => { if (m.files?.length && !m.to) m.to = [...new Set(chat.messages.slice(i + 1).filter((n) => n.role === "assistant").map((n) => n.model))]; });
   log.replaceChildren(...chat.messages.map(drawMessage));
   if (chat.messages.at(-1)?.role === "user") log.append(failure(("Dette spørsmålet fikk ikke noe svar.")));
   app.classList.toggle("is-empty", !chat.messages.length);
@@ -256,7 +263,7 @@ find("new").addEventListener("click", () => { show(null); closeSide(); box.focus
 app.addEventListener("keydown", (event) => { if (event.key === "Escape" && side.classList.contains("is-open")) { closeSide(); find("menu").focus(); } });
 
 /* Messages */
-const badge = (message) => make("p", { className: "chat-by" }, make("i"), engines[message.model].name + (message.level === "high" ? " · High" : ""));
+const badge = (message) => make("p", { className: "chat-by" }, make("i"), engines[message.model].name + (message.level === "high" ? " · " + ("Grundig").toLowerCase() : ""));
 const sourceLinks = (sources = []) => sources.length ? [make("p", { className: "chat-sources" }, make("span", {}, ("Slått opp:")), ...sources.map((s) => anchor(s.url, [s.title])))] : [];
 function drawMessage(message) {
   if (message.role === "user") return make("div", { className: "chat-mine" }, ...(message.files || []).map(chip), make("p", {}, message.text));
@@ -270,16 +277,16 @@ function tools() {
   if (running || message?.role !== "assistant") return;
   const clip = make("button", { type: "button" }, ("Kopier")), again = make("button", { type: "button" }, ("Spør") + " " + engines[other(message.model)].name);
   clip.addEventListener("click", async () => { try { await navigator.clipboard.writeText(message.text); clip.textContent = ("Kopiert"); } catch { clip.textContent = ("Kunne ikke kopiere"); } });
-  again.addEventListener("click", () => { choose(other(message.model)); chat.messages.pop(); log.querySelector(".chat-answer:last-of-type")?.remove(); ask(); });
+  again.addEventListener("click", () => { choose(other(message.model)); deliver(true); });
   again.hidden = radios.find((r) => r.value === other(message.model)).disabled;
   log.lastElementChild.append(make("p", { className: "chat-tools" }, clip, again));
 }
 function failure(text, swap = false) {
   const retry = make("button", { type: "button" }, ("Prøv igjen")), node = make("div", { className: "chat-fail", role: "alert" }, make("p", {}, ...inline(text)), retry);
-  retry.addEventListener("click", () => { node.remove(); ask(); });
+  retry.addEventListener("click", () => { node.remove(); deliver(); });
   if (swap && !radios.find((r) => r.value === other(choice.model)).disabled) {
     const change = make("button", { type: "button" }, ("Prøv") + " " + engines[other(choice.model)].name);
-    change.addEventListener("click", () => { choose(other(choice.model)); node.remove(); ask(); });
+    change.addEventListener("click", () => { choose(other(choice.model)); node.remove(); deliver(); });
     node.append(change);
   }
   return node;
@@ -292,12 +299,36 @@ function finish() {
   tools();
   moveWave();
 }
-// Unanswered questions in a row go as one, so the turns always alternate.
-const turns = () => chat.messages.reduce((list, { role, text, files = [] }) => {
-  const sent = files.map(({ name, type, data }) => ({ name, type, data }));
+// Unanswered questions in a row go as one, so the turns always alternate. A file goes only to a provider in its "to" list.
+const turns = (model) => chat.messages.reduce((list, { role, text, files = [], to = [] }) => {
+  const sent = to.includes(model) ? files.map(({ name, type, data }) => ({ name, type, data })) : [];
   if (list.at(-1)?.role === role) { list.at(-1).text += "\n\n" + text; list.at(-1).files.push(...sent); } else list.push({ role, text, files: sent });
   return list;
 }, []);
+/* The one way to the service. A file belongs with the provider the visitor sent it to: before a question goes to the
+   other one, the visitor says whether the files go along. Nothing is sent while the question stands. */
+function deliver(redo = false) {
+  log.querySelector(".chat-hold")?.remove();
+  const model = choice.model, back = other(model), off = (id) => radios.find((r) => r.value === id).disabled;
+  const waiting = (chat.bare || []).includes(model) ? [] : chat.messages.filter((m) => m.files?.length && !(m.to ||= []).includes(model));
+  const go = () => {
+    if (redo) { chat.messages.pop(); log.querySelector(".chat-answer:last-of-type")?.remove(); }
+    ask();
+  };
+  if (off(model)) { log.querySelector(".chat-tools")?.remove(); log.append(failure(("Modellen svarer ikke akkurat nå."), true)); log.scrollTop = log.scrollHeight; return; }
+  if (!waiting.length) return go();
+  log.querySelector(".chat-tools")?.remove();
+  const node = make("div", { className: "chat-fail chat-hold", role: "alert", tabIndex: -1 }, make("p", {}, ("Samtalen har vedlegg som {maker} ikke har fått. Skal de sendes med?").replace("{maker}", engines[model].maker)));
+  const button = (label, act) => { const b = make("button", { type: "button" }, label); b.addEventListener("click", () => { node.remove(); act(); }); node.append(b); };
+  // Each answer acts for the provider it names, also when the model was changed while the question stood.
+  button(("Send vedleggene til {maker}").replace("{maker}", engines[model].maker), () => { choose(model); for (const m of waiting) m.to.push(model); save(); go(); });
+  button(("Fortsett uten vedleggene"), () => { choose(model); chat.bare = [...(chat.bare || []), model]; save(); go(); });
+  if (!off(back)) button(("Bli hos {maker}").replace("{maker}", engines[back].maker), () => { choose(back); if (redo) tools(); else deliver(); });
+  log.append(node);
+  log.scrollTop = log.scrollHeight;
+  // Focus rests on the question, not on a button, so a second Enter cannot answer it.
+  node.focus({ preventScroll: true });
+}
 
 async function ask() {
   const control = running = new AbortController(), mine = chat, message = { role: "assistant", model: choice.model, level: choice.level, text: "", sources: [] };
@@ -333,7 +364,7 @@ async function ask() {
   };
   try {
     const response = await fetch(service, { method: "POST", headers: { "Content-Type": "application/json" }, signal: control.signal,
-      body: JSON.stringify({ model: message.model, level: message.level, language: english ? "en" : "nb", custom: choice.custom, messages: turns() }) });
+      body: JSON.stringify({ model: message.model, level: message.level, language: english ? "en" : "nb", custom: choice.custom, messages: turns(message.model) }) });
     const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
     let rest = "", ended = false;
     for (;;) {
@@ -375,8 +406,9 @@ const wake = () => waking ||= (async () => {
     const state = await response.json();
     Object.assign(limits, state.limits);
     for (const radio of radios) radio.disabled = !state.models[radio.value];
-    if (!state.models[choice.model] && state.models[other(choice.model)]) choose(other(choice.model));
+    // The visitor chooses the provider. A model that is away is said so, never swapped for the other one.
     if (!Object.values(state.models).some(Boolean)) status.textContent = ("Får ikke kontakt med chatten akkurat nå.");
+    else if (!state.models[choice.model]) status.textContent = ("{model} svarer ikke akkurat nå. Velg {other} for å fortsette.").replace("{model}", engines[choice.model].name).replace("{other}", engines[other(choice.model)].name);
     awake = true;
   } catch { waking = null; status.textContent = ("Får ikke kontakt med chatten akkurat nå."); }
 })();
@@ -389,7 +421,8 @@ form.addEventListener("submit", async (event) => {
   if (starting) return;
   const text = box.value.trim() || (pending.length ? ("Hvor godt passer Vegard til denne stillingen?") : "");
   if (!text) { box.focus(); return; }
-  const mine = chat, message = { role: "user", text, files: pending };
+  // Files are tied to the provider named beside them when they were sent.
+  const mine = chat, message = { role: "user", text, files: pending, ...(pending.length ? { to: [choice.model] } : {}) };
   log.querySelector(".chat-fail")?.remove();
   log.querySelector(".chat-tools")?.remove();
   chat.messages.push(message);
@@ -400,7 +433,7 @@ form.addEventListener("submit", async (event) => {
   grow(); drawTray(); save();
   app.scrollIntoView({ block: "nearest", behavior: still.matches ? "auto" : "smooth" });
   if (!awake) { starting = true; status.textContent = ("Tenker"); await wake(); starting = false; }
-  if (mine === chat) ask();
+  if (mine === chat) deliver();
 });
 for (const start of app.querySelectorAll("[data-start]")) start.addEventListener("click", () => {
   wake();
@@ -412,7 +445,10 @@ for (const start of app.querySelectorAll("[data-start]")) start.addEventListener
 app.hidden = false;
 // A link can bring a question along. It waits in the field until the visitor sends it.
 box.value = (new URLSearchParams(location.search).get("q") || "").slice(0, 500);
-if (app.clientWidth < 560) box.placeholder = ("Skriv et spørsmål");
+// A narrow composer gets the short hint, also after the window is resized or turned.
+const hint = box.placeholder, fit = () => { box.placeholder = app.clientWidth < 560 ? ("Skriv et spørsmål") : hint; };
+addEventListener("resize", fit);
+fit();
 const wanted = choice.current;
 Object.assign(now, goal());
 drawChoice();

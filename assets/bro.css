@@ -50,6 +50,8 @@
 .bro-demo .source-note { margin: .9em 0 0; }
 .bro-shot { margin: 0; }
 .bro-shot img { display: block; inline-size: 100%; block-size: auto; box-sizing: border-box; border: 1px solid var(--rule); border-radius: 4px; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="lys"]) .bro-shot img { filter: brightness(.86); } }
+:root[data-theme="mork"] .bro-shot img { filter: brightness(.86); }
 .bro-shot figcaption { margin-top: .6em; color: var(--muted); font-size: .94em; line-height: 1.45; max-inline-size: 78ch; }
 
 .bro-year { display: grid; grid-template-columns: 1fr 1fr; gap: 1em 40px; margin-top: 1em; }
@@ -75,7 +77,7 @@
   .bro-body > section > a, .bro-body > section > p > a:only-child { display: inline-flex; align-items: center; min-block-size: 44px; }
 }
 @media (max-width: 719px) {
-  .bro-band { gap: 12px 14px; }
+  .bro-band { grid-template-columns: minmax(0, 1fr); gap: 12px 14px; }
   .bro-bridge { inline-size: 75px; block-size: 40px; }
   .bro-band-links { grid-auto-flow: row; }
   .bro-year { grid-template-columns: minmax(0, 1fr); }

@@ -100,6 +100,8 @@ function arrive(find, control, value = "stopp") {
     stop.tabIndex = -1;
     scrollTo(0, top);
     stop.focus({ preventScroll: true });
+    // WebKit can jump back to the #anchor in the next frame, so the place is set once more there.
+    requestAnimationFrame(() => scrollTo(0, top));
   })), { once: true });
   return true;
 }
